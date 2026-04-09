@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
+use App\Models\User;
+
 class Post extends Model
 {
     protected $fillable = [
@@ -18,6 +20,7 @@ class Post extends Model
         'category',
         'tags',
         'is_published',
+        'user_id',
     ];
 
     protected $casts = [
@@ -40,6 +43,11 @@ class Post extends Model
     public function comments()
     {
         return $this->hasMany(Comment::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function scopePublished(Builder $query): Builder

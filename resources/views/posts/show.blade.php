@@ -34,6 +34,25 @@
                             </span>
                         @endif
                     </div>
+                @auth
+                    @if (auth()->id() === $post->user_id)
+                        <div class="mt-4 flex flex-wrap gap-3">
+                            <a href="{{ route('posts.edit', $post->slug) }}"
+                                class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                                Edytuj post
+                            </a>
+                            <form action="{{ route('posts.destroy', $post->slug) }}" method="POST"
+                                onsubmit="return confirm('Na pewno chcesz usunąć ten post?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors">
+                                    Usuń post
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                @endauth
                 </div>
 
                 <!-- Title -->

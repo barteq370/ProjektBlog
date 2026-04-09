@@ -9,7 +9,11 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $posts = auth()->user()->posts()->orderByDesc('created_at')->paginate(10);
+
+    return view('dashboard', [
+        'posts' => $posts,
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -22,6 +26,13 @@ Route::middleware('auth')->group(function () {
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
 Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/posts/{slug}/edit', [PostController::class, 'edit'])->name('posts.edit');
+    Route::patch('/posts/{slug}', [PostController::class, 'update'])->name('posts.update');
+    Route::delete('/posts/{slug}', [PostController::class, 'destroy'])->name('posts.destroy');
+});
+
 Route::get('/posts/{slug}', [PostController::class, 'show'])->name('posts.show');
 Route::post('/posts/{slug}/comments', [PostController::class, 'storeComment'])->name('posts.comments.store');
 
