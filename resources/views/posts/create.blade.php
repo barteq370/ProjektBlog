@@ -108,7 +108,7 @@
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <label class="inline-flex items-center gap-2 text-gray-700">
                         <input type="checkbox" name="is_published" value="1" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                            @checked(old('is_published'))>
+                            @checked(old('is_published', true))>
                         <span>Opublikuj od razu</span>
                     </label>
 

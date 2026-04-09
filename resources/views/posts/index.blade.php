@@ -7,6 +7,12 @@
             <p class="mt-2 text-gray-600">Odkryj najnowsze artykuły z świata programowania</p>
         </div>
 
+        @if(session('success'))
+            <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+                {{ session('success') }}
+            </div>
+        @endif
+
         <!-- Filters/Search Bar -->
         <form method="GET" action="{{ route('posts.index') }}" class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <div class="flex-1">
