@@ -3,9 +3,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <h1 class="text-2xl font-bold text-gray-900">
-                        📝 Blog
-                    </h1>
+                    <a href="{{ route('posts.index') }}" class="flex items-center gap-3 text-2xl font-bold text-gray-900 hover:text-indigo-600 transition-colors">
+                        <span>📝</span>
+                        <span>Blog</span>
+                    </a>
                 </div>
                 <div class="flex items-center space-x-4">
                     <a href="{{ route('posts.index') }}"
